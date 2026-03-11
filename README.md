@@ -6,4 +6,4 @@
 3. Install dependencies
 `pip install -r requirements.txt`
 4. Run app
-`python src/main.py`
+`python src.main`

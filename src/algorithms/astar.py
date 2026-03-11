@@ -69,6 +69,10 @@ def astar(grid: Any, start: Coordinate, goal: Coordinate) -> Optional[List[Coord
     while open_set:
         _, current = heapq.heappop(open_set)
 
+        # Count how many nodes are expanded (used later as a metric).
+        if hasattr(grid, "nodes_explored"):
+            grid.nodes_explored += 1
+
         if current == goal:
             return reconstruct_path(came_from, current)
 

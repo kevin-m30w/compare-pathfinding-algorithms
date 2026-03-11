@@ -4,7 +4,6 @@ from environment.dynamic_obstacles import add_dynamic_obstacles
 
 Coordinate = Tuple[int, int]
 
-
 def simulate_npc(
     grid: Any,
     algorithm: Callable[[Any, Coordinate, Coordinate], Optional[List[Coordinate]]],
@@ -26,6 +25,10 @@ def simulate_npc(
     full_path: List[Coordinate] = [current]
 
     step_count = 0
+
+    # Reset the node exploration counter for this simulation run (if present).
+    if hasattr(grid, "nodes_explored"):
+        grid.nodes_explored = 0
 
     while current != goal:
         # Compute a path from the current position to the goal.

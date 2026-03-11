@@ -12,7 +12,6 @@ import matplotlib.pyplot as plt
 
 from experiments.run_experiments import run_experiments
 
-
 def main() -> None:
     # Step 1: run the experiments and generate 'results.csv'.
     run_experiments()
@@ -21,7 +20,7 @@ def main() -> None:
     df = pd.read_csv("results.csv")
 
     # Step 3: for each metric, show a bar chart grouped by algorithm and map type.
-    for metric in ["time_ms", "memory_kb", "path_length", "turns"]:
+    for metric in ["time_ms", "memory_kb", "path_length", "turns", "nodes_explored"]:
         (
             df.groupby(["algorithm", "map_type"])[metric]
             .mean()

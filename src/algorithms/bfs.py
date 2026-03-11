@@ -50,6 +50,10 @@ def bfs(grid: Any, start: Coordinate, goal: Coordinate) -> Optional[List[Coordin
     while queue:
         current = queue.popleft()
 
+        # Count how many nodes are expanded (used later as a metric).
+        if hasattr(grid, "nodes_explored"):
+            grid.nodes_explored += 1
+
         if current == goal:
             return reconstruct_path(came_from, current)
 

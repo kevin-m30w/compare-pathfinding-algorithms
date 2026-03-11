@@ -7,8 +7,7 @@ from algorithms.bfs import bfs
 from metrics.metrics import measure_algorithm, path_turns
 from simulation.npc_simulation import simulate_npc
 
-
-def run_experiments(runs: int = 30) -> None:
+def run_experiments(runs: int = 100) -> None:
     """
     Run multiple experiments for each algorithm and map type and save the results.
 
@@ -40,7 +39,8 @@ def run_experiments(runs: int = 30) -> None:
     for map_type in map_types:
         for algo_name, algo in algorithms.items():
             for _ in range(runs):
-                grid = Grid(map_type=map_type)
+                # Use a 100x100 grid as requested.
+                grid = Grid(size=100, map_type=map_type)
 
                 start = grid.random_empty_cell()
                 goal = grid.random_empty_cell()
@@ -68,6 +68,7 @@ def run_experiments(runs: int = 30) -> None:
                         "memory_kb": result["memory_kb"],
                         "path_length": len(path),
                         "turns": path_turns(path),
+                        "nodes_explored": result["nodes_explored"],
                     }
                 )
 

@@ -23,6 +23,9 @@ class Grid:
 
     def __init__(self, size: int = 25, obstacle_ratio: float = 0.2, map_type: str = "random"):
         self.size = size
+        # This will count how many nodes the algorithms explore on this grid.
+        # It is reset at the start of each simulation run.
+        self.nodes_explored: int = 0
 
         if map_type == "maze":
             # Generate a maze‑like environment (lots of walls and corridors).

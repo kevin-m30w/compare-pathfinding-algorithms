@@ -2,7 +2,6 @@ import time
 import tracemalloc
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
-
 def measure_algorithm(
     simulate_func: Callable[[Any, Callable, Tuple[int, int], Tuple[int, int]], Optional[List[Tuple[int, int]]]],
     grid: Any,
@@ -28,9 +27,10 @@ def measure_algorithm(
     Returns
     -------
     dict with keys:
-        - time_ms   : execution time in milliseconds
-        - memory_kb : peak memory usage in kilobytes
-        - path      : final path returned by the simulation
+        - time_ms        : execution time in milliseconds
+        - memory_kb      : peak memory usage in kilobytes
+        - path           : final path returned by the simulation
+        - nodes_explored : how many nodes were expanded by the algorithm
     """
 
     # Start tracking memory usage.
@@ -38,17 +38,23 @@ def measure_algorithm(
 
     # Use a high‑precision timer to measure how long the simulation takes.
     start_time = time.perf_counter()
+
     path = simulate_func(grid, algorithm, start, goal)
+
     end_time = time.perf_counter()
 
     # Get peak memory usage during the measurement.
     current, peak = tracemalloc.get_traced_memory()
     tracemalloc.stop()
 
+    # Some grids (like our Grid class) track how many nodes were explored.
+    nodes_explored = getattr(grid, "nodes_explored", 0)
+
     return {
         "time_ms": (end_time - start_time) * 1000,
         "memory_kb": peak / 1024,
         "path": path,
+        "nodes_explored": nodes_explored,
     }
 
 
